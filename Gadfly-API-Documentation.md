@@ -8,7 +8,7 @@ Description: Gets information on senators and representatives given an address. 
 - address: Required,
 	`address	{ address: string }`
 
-**Return:**
+**Returns:**
  - representatives 
 	 ```{
 	 	representatives: [
@@ -34,7 +34,7 @@ Description: Gets a specific call script given a script ID.
 - ID: Required,
 	`ID: integer` 
 
-**Return:**
+**Returns:**
  - script
 	 ```{ title: string,
 	      content: string,
@@ -50,18 +50,20 @@ Description: Posts a new script given information inputted by a user. This proce
 	 ```{
 		 title: string,
 		 content: integer,
-		 id: string,
 		 federal issue: boolean,
 		 state issue: boolean,
 		 email: string (optional)
 		 	}
-- Title: Required,
-	`Title: string`
+
+**Returns:**
+ - Script ID, a string
+
 
 ## DELETE /script/ID
 
-Description:
+Description: Deletes script.
 
+**Parameters:**
+
+**Returns:**
 	
-4.delete script
-METHOD=DELETE
