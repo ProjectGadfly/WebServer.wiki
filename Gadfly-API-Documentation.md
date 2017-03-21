@@ -26,20 +26,19 @@ Description: Gets information on senators and representatives given an address. 
 	 }
 
 	
-## GET /script/ID
+## GET /script/{ID}
 
-Description: Gets a specific call script given a script ID. This ID will be in the form of a URL (either as the URL itself or a QR code) (?).
+Description: Gets a specific call script given a script ID.
 
 **Parameters:**
-- ID: Required, returns:
-	`ID	{ ID: integer (??) }` 
+- ID: Required,
+	`ID: integer` 
 
-*Return:*
- - script (ONLY ONE SCRIPT RIGHT?)
+**Return:**
+ - script
 	 ```{ title: string,
 	      content: string,
-	      phone number: integer, (???)
-	      (ID???)
+	      email: string (optional)
 	    }
 
 ## POST /script/new
@@ -47,13 +46,17 @@ Description: Gets a specific call script given a script ID. This ID will be in t
 Description: Posts a new script given information inputted by a user. This process will be done by activists through the website.
 
 **Parameters:**
-- Title: Required, returns:
-	`Title	{ Title: string (??) }`
-- Content:
-- ID:
-- Federal issue: boolean
-- State issue: boolean
-- email (optional)
+Script 
+	 ```{
+		 title: string,
+		 content: integer,
+		 id: string,
+		 federal issue: boolean,
+		 state issue: boolean,
+		 email: string (optional)
+		 	}
+- Title: Required,
+	`Title: string`
 
 ## DELETE /script/ID
 
