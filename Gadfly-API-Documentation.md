@@ -2,7 +2,7 @@ Gadfly API Documentation
 
 ## GET /representatives
 
-Description: Gets information on senators and representatives given an address. There are many formats of addresses that a user can input. We won't bother with the complications of various inputted addresses.
+Description: Gets information on senators and representatives given an address. There are many formats of addresses that a user can input. We won't bother with the complications of various inputted addresses. Thus, this API will give a best estimate with a given address.
 
 **Parameters:**
 - address: Required, returns:
@@ -25,26 +25,26 @@ Description: Gets information on senators and representatives given an address. 
 	 	]
 	 }
 
-#GET /representatives
-##Description: Gets information on senators and representatives given an address. There are many formats of addresses that a user can input. We will use a Google Maps API to translate human-inputted addresses into addresses our code can use. Thus, this API will give a best estimate with a given address.
-##Parameters: address
-###Required: yes
-###Schema: {address: string}
-##Responses: 201 successful response
-### 
-
-Query:address
-Return:[sen1,sen2,...,rep1,rep2...]
-	sen(rep)={'name':...,'picURL':...,'phone':...,
-	'party':...,'email':...,'fedOrState':bool,'senOrRep':bool}
 	
-GET /script/ID
-2.fetch call script
-METHOT=GET
-Query=scriptID
-Return:{'title':...,'content':...,'id':...}
+## GET /script/ID
 
-POST /script/new
+Description: Gets a specific call script given a ScriptID (?) (URL? or QR code?) .
+
+**Parameters:**
+- address: Required, returns:
+	`address	{ address: string }`
+
+*Return:*
+ - script (ONLY ONE SCRIPT RIGHT?)
+	 ```{ title: string,
+	      content: string,
+	      phone number: integer, (???)
+	      (ID???)
+	    }
+
+## POST /script/new
+
+Description
 3.create new script
 METHOD=POST
 Provide:{'title':...,'content':...,'id':...,'fedSen':bool,
