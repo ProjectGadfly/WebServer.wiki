@@ -32,7 +32,7 @@ Description: Gets a specific call script given a script ID. This ID will be in t
 
 **Parameters:**
 - ID: Required, returns:
-	`script	{ script: string }` (??)
+	`ID	{ ID: integer (??) }` 
 
 *Return:*
  - script (ONLY ONE SCRIPT RIGHT?)
@@ -47,11 +47,13 @@ Description: Gets a specific call script given a script ID. This ID will be in t
 Description: Posts a new script given information inputted by a user. This process will be done by activists through the website.
 
 **Parameters:**
-- 
-
-Provide:{'title':...,'content':...,'id':...,'fedSen':bool,
-	'stateSen':bool,'fedRep':bool,'stateRep':bool,
-	'email':...(optional)}
+- Title: Required, returns:
+	`Title	{ Title: string (??) }`
+- Content:
+- ID:
+- Federal issue: boolean
+- State issue: boolean
+- email (optional)
 
 ## DELETE /script/ID
 
