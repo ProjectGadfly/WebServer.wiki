@@ -46,7 +46,7 @@ Description: Gets a specific call script given a script ID.
 Description: Posts a new script given information inputted by a user. This process will be done by activists through the website.
 
 **Parameters:**
-Script 
+ - script: Required
 	 ```{
 		 title: string,
 		 content: integer,
