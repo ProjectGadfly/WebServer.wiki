@@ -44,13 +44,18 @@ Description: Gets a specific call script given a ScriptID (?) (URL? or QR code?)
 
 ## POST /script/new
 
-Description
-3.create new script
-METHOD=POST
+Description: Posts a new script given information inputted by a user. This process will be done by activists through the website.
+
+**Parameters:**
+
 Provide:{'title':...,'content':...,'id':...,'fedSen':bool,
 	'stateSen':bool,'fedRep':bool,'stateRep':bool,
 	'email':...(optional)}
 
-DELETE /script/ID	
+## DELETE /script/ID
+
+Description:
+
+	
 4.delete script
 METHOD=DELETE
