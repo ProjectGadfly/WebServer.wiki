@@ -28,11 +28,11 @@ Description: Gets information on senators and representatives given an address. 
 	
 ## GET /script/ID
 
-Description: Gets a specific call script given a ScriptID (?) (URL? or QR code?) .
+Description: Gets a specific call script given a script ID. This ID will be in the form of a URL (either as the URL itself or a QR code) (?).
 
 **Parameters:**
-- address: Required, returns:
-	`address	{ address: string }`
+- ID: Required, returns:
+	`script	{ script: string }` (??)
 
 *Return:*
  - script (ONLY ONE SCRIPT RIGHT?)
@@ -47,6 +47,7 @@ Description: Gets a specific call script given a ScriptID (?) (URL? or QR code?)
 Description: Posts a new script given information inputted by a user. This process will be done by activists through the website.
 
 **Parameters:**
+- 
 
 Provide:{'title':...,'content':...,'id':...,'fedSen':bool,
 	'stateSen':bool,'fedRep':bool,'stateRep':bool,
