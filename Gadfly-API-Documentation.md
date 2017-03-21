@@ -56,7 +56,7 @@ Description: Posts a new script given information inputted by a user. This proce
 		 	}
 
 **Returns:**
- - '{ script ID, a string }'
+ - `{ script ID, a string }`
 
 
 ## DELETE /script/ID
