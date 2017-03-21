@@ -1,5 +1,30 @@
 Gadfly API Documentation
 
+# GET /representatives
+
+Description: Gets information on senators and representatives given an address. There are many formats of addresses that a user can input. We won't bother with the complications of various inputted addresses.
+
+*Parameters:*
+- address: Required, returns:
+	address	{ address: string }
+
+*Return:*
+ - representatives 
+	 {
+	 	representatives: [
+		 	{
+		 		name: string,
+		 		phone: integer,
+		 		photo: string,
+		 		email: string,
+		 		party: string,
+		 		federal: boolean,
+		 		state: boolean,
+		 		house: string
+		 	},
+	 	]
+	 }
+
 #GET /representatives
 ##Description: Gets information on senators and representatives given an address. There are many formats of addresses that a user can input. We will use a Google Maps API to translate human-inputted addresses into addresses our code can use. Thus, this API will give a best estimate with a given address.
 ##Parameters: address
