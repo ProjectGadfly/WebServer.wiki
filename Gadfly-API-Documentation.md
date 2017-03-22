@@ -37,7 +37,7 @@ Description: Gets a specific call script given a script ID.
 **Returns:**
  - script
 	 ```{ 
-             title: string,
+           title: string,
 	        content: string,
 	        email: string (optional)
 	    }
