@@ -62,7 +62,7 @@ Description: Posts a new script given information inputted by a user. This proce
 
 ## DELETE /script/ID
 
-Description: Deletes script.
+Description: Deletes script. This will allow script-writers to edit or delete their script. How do we identify if the person deleting the script is the author of the original script?
 
 **Parameters:**
 
