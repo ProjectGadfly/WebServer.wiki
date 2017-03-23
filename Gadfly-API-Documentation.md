@@ -26,13 +26,13 @@ Description: Gets information on senators and representatives given an address. 
 	 }
 
 	
-## GET /script/{ticket}
+## GET /script/{ID}
 
-Description: Gets a specific call script given a ticket.
+Description: Gets a specific call script given a script ID. 
 
 **Parameters:**
-- ticket: Required,
-	`ticket: string` 
+- ID: Required,
+	`ID: integer` 
 
 **Returns:**
  - script
@@ -42,10 +42,21 @@ Description: Gets a specific call script given a ticket.
 	        email: string (optional)
 	    }
 
+## GET /ID/{ticket}
+
+Description: Gets the ID of a call script given a ticket
+
+**Parameters:**
+- ticket: Required,
+	`ticket: string`
+
+**Returns:**
+ - ID, an integer
+
 ## POST /script/new
 
 Description: Posts a new script given information inputted by a user. This process will be done by activists through the website.
-When the script is created, it will have a script ID for our database. It will also produce a ticket, 16 or 32 bit string that will be in the unique URL to that script for the activist to access if they want to delete it in the future.
+When the script is created, it will have a script ID for our database. The QR code will be created by this script ID. A ticket, 16 or 32 bit string, will also be produced. This ticket will be in the unique URL to that script for the activist to access if they want to delete it in the future.
 
 **Parameters:**
  - script: Required
@@ -58,8 +69,8 @@ When the script is created, it will have a script ID for our database. It will a
 		 	}
 
 **Returns:**
- - `{ script ID, a string 
-      ticket, a string }`
+ - `{ ticket, a string
+      QR code, a string }`
 
 ## DELETE /script/ticket
 
