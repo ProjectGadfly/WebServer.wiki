@@ -26,13 +26,13 @@ Description: Gets information on senators and representatives given an address. 
 	 }
 
 	
-## GET /script/{ID}
+## GET /script/{ticket}
 
-Description: Gets a specific call script given a script ID.
+Description: Gets a specific call script given a ticket.
 
 **Parameters:**
-- ID: Required,
-	`ID: integer` 
+- ticket: Required,
+	`ticket: string` 
 
 **Returns:**
  - script
@@ -45,7 +45,7 @@ Description: Gets a specific call script given a script ID.
 ## POST /script/new
 
 Description: Posts a new script given information inputted by a user. This process will be done by activists through the website.
-When the script is created, it will have a script ID for our database. It will also produce a ticket, 16 or 32 digit string that will be in the unique URL to that script for the activist to access if they want to delete it in the future.
+When the script is created, it will have a script ID for our database. It will also produce a ticket, 16 or 32 bit string that will be in the unique URL to that script for the activist to access if they want to delete it in the future.
 
 **Parameters:**
  - script: Required
@@ -61,14 +61,12 @@ When the script is created, it will have a script ID for our database. It will a
  - `{ script ID, a string 
       ticket, a string }`
 
-## GET /script/
+## DELETE /script/ticket
 
-## DELETE /script/ID
-
-Description: Deletes script. This will allow script-writers to edit or delete their script. How do we identify if the person deleting the script is the author of the original script?
+Description: Deletes script given a ticket. This will allow script-writers to "edit" or delete their script.
 
 **Parameters:**
-Ticket ID (that gives us the database ID) of the script.
+Ticket (that is internally tied to the script ID) of the script.
 
 **Returns:**
 	On success, returns a 200. On failure, returns a 400.
