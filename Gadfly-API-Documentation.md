@@ -63,10 +63,11 @@ When the script is created, it will have a script ID for our database. It will a
 
 ## DELETE /script/ticket
 
-Description: Deletes script given a ticket. This will allow script-writers to "edit" or delete their script.
+Description: Deletes script given a ticket. The ticket is internally tied to the script ID. This will allow script-writers to "edit" or delete their script.
 
 **Parameters:**
-Ticket (that is internally tied to the script ID) of the script.
+- ticket: Required,
+	`ticket: string`
 
 **Returns:**
 	On success, returns a 200. On failure, returns a 400.
