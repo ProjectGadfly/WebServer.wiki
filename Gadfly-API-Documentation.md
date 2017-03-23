@@ -70,4 +70,5 @@ Description: Deletes script given a ticket. The ticket is internally tied to the
 	`ticket: string`
 
 **Returns:**
- - On success, returns a 200. On failure, returns a 400.
+ - On success, returns a 200
+ - On failure, returns a 400
