@@ -39,6 +39,7 @@ Description: Gets a specific call script given a script ID.
 	 ```{ 
             title: string,
 	        content: string
+                scope information (to be debated)
 	    }
 
 ## GET /ID/{ticket}
