@@ -67,4 +67,4 @@ Description: Deletes script. This will allow script-writers to edit or delete th
 **Parameters:**
 
 **Returns:**
-	
+	On success, returns a 200. On failure, returns a 400.
