@@ -70,6 +70,7 @@ When the script is created, it will have a script ID for our database. The QR co
 
 **Returns:**
  - `{ ticket, a string
+
       QR code, a string }`
 
 ## DELETE /script/ticket
