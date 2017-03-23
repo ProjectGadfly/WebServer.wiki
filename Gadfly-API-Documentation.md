@@ -38,8 +38,7 @@ Description: Gets a specific call script given a script ID.
  - script
 	 ```{ 
             title: string,
-	        content: string,
-	        email: string (optional)
+	        content: string
 	    }
 
 ## GET /ID/{ticket}
