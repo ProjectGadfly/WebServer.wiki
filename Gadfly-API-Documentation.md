@@ -62,9 +62,9 @@ When the script is created, it will have a script ID for our database. The QR co
  - script: Required
 	 ```{
 		 title: string,
-		 content: integer,
-		 federal issue: boolean,
-		 state issue: boolean,
+		 content: string,
+		 scope: (to be discussed)
+                 expiration date: string or int,
 		 email: string (optional)
 		 	}
 
