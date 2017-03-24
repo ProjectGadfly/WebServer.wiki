@@ -61,7 +61,7 @@ When the script is created, it will have a script ID for our database. The QR co
 	 ```{
 		 title: string,
 		 content: string,
-		 tags: [list of tag_ids]
+		 tags: [list of tag_ids],
                  expiration date: string (MM/DD/YY, optional),
 		 email: string (optional)
 		 	}
