@@ -54,7 +54,7 @@ Description: Gets the ID of a call script given a ticket
 ## POST /services/v1/script/
 
 Description: Posts a new script given information inputted by a user. This process will be done by activists through the website.
-When the script is created, it will have a script ID for our database. The QR code will be created by this script ID. A ticket, 16 or 32 bit string, will also be produced. This ticket will be in the unique URL to that script for the activist to access if they want to delete it in the future.
+When the script is created, it will have a script ID for our database. The QR code will be created by this script ID. A ticket, 32-character BASE64 string, will also be produced. This ticket will be in the unique URL to that script for the activist to access if they want to delete it in the future.
 
 **Parameters:**
  - script: Required
