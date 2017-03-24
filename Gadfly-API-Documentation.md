@@ -1,6 +1,6 @@
 Gadfly API Documentation
 
-## GET /services/v1/representatives
+## GET /services/v1/representative
 
 Description: Gets information on senators and representatives given an address. There are many formats of addresses that a user can input. We won't bother with the complications of various inputted addresses. Thus, this API will give a best estimate with a given address.
 
