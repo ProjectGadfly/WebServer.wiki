@@ -1,32 +1,31 @@
 Gadfly API Documentation
 
-## GET /services/v1/representative
+## GET /services/v1/representatives/?address={address}
 
-Description: Gets information on senators and representatives given an address. There are many formats of addresses that a user can input. We won't bother with the complications of various inputted addresses. Thus, this API will give a best estimate with a given address.
+Description: Gets information on senators and representatives given an address. There are many formats of addresses that a user can input. We won't bother with the complications of various inputted addresses. Thus, this API will give a best estimate with a given address. Future versions that are more inclusive to other governmental systems may have a tagging system rather than booleans for the representative's political role.
+
+Note: Special characters will need to be URL-encoded prior to being passed as an address parameter.
 
 **Parameters:**
 - address: Required,
-	`address	{ address: string }`
+	`address: string`
 
 **Returns:**
  - representatives 
-	 ```{
-	 	representatives: [
+	 ```[
 		 	{
 		 		name: string,
 		 		phone: integer,
-		 		photo: string,
+		 		picURL: string,
 		 		email: string,
 		 		party: string,
-		 		federal: boolean,
-		 		state: boolean,
-		 		house: string
+		 		fedOrState: bool (0 for federal, 1 for state)
+                                senOrRep: bool (0 for senator, 1 for representative)
 		 	},
-	 	]
-	 }
+            ]
 
 	
-## GET /services/v1/script/{ID}
+## GET /services/v1/getscript/?id={ID}
 
 Description: Gets a specific call script given a script ID. 
 
@@ -39,10 +38,10 @@ Description: Gets a specific call script given a script ID.
 	 ```{ 
             title: string,
 	        content: string
-                scope information (to be debated)
+                tags:[string list]
 	    }
 
-## GET /services/v1/ID/{ticket}
+## GET /services/v1/getid/?ticket={ticket}
 
 Description: Gets the ID of a call script given a ticket
 
@@ -53,7 +52,7 @@ Description: Gets the ID of a call script given a ticket
 **Returns:**
  - ID, an integer
 
-## POST /services/v1/script/new
+## POST /services/v1/postscript/
 
 Description: Posts a new script given information inputted by a user. This process will be done by activists through the website.
 When the script is created, it will have a script ID for our database. The QR code will be created by this script ID. A ticket, 16 or 32 bit string, will also be produced. This ticket will be in the unique URL to that script for the activist to access if they want to delete it in the future.
@@ -63,17 +62,17 @@ When the script is created, it will have a script ID for our database. The QR co
 	 ```{
 		 title: string,
 		 content: string,
-		 scope: (to be discussed)
-                 expiration date: string or int,
+		 tags: [string list]
+                 expiration date: string (MM/DD/YY, optional),
 		 email: string (optional)
 		 	}
 
 **Returns:**
- - `{ ticket, a string
+ - `{ ticket: string,
 
-      QR code, a byte sequence/string }`
+      QRCode: byte sequence/string}`
 
-## DELETE /services/v1/script/ticket
+## DELETE /services/v1/delscript/?ticket={ticket}
 
 Description: Deletes script given a ticket. The ticket is internally tied to the script ID. This will allow script-writers to "edit" or delete their script.
 
