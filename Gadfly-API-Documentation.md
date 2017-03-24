@@ -26,7 +26,7 @@ Description: Gets information on senators and representatives given an address. 
 	 }
 
 	
-## GET /services/v1//script/{ID}
+## GET /services/v1/script/{ID}
 
 Description: Gets a specific call script given a script ID. 
 
@@ -42,7 +42,7 @@ Description: Gets a specific call script given a script ID.
                 scope information (to be debated)
 	    }
 
-## GET /services/v1//ID/{ticket}
+## GET /services/v1/ID/{ticket}
 
 Description: Gets the ID of a call script given a ticket
 
@@ -53,7 +53,7 @@ Description: Gets the ID of a call script given a ticket
 **Returns:**
  - ID, an integer
 
-## POST /services/v1//script/new
+## POST /services/v1/script/new
 
 Description: Posts a new script given information inputted by a user. This process will be done by activists through the website.
 When the script is created, it will have a script ID for our database. The QR code will be created by this script ID. A ticket, 16 or 32 bit string, will also be produced. This ticket will be in the unique URL to that script for the activist to access if they want to delete it in the future.
@@ -73,7 +73,7 @@ When the script is created, it will have a script ID for our database. The QR co
 
       QR code, a byte sequence/string }`
 
-## DELETE /services/v1//script/ticket
+## DELETE /services/v1/script/ticket
 
 Description: Deletes script given a ticket. The ticket is internally tied to the script ID. This will allow script-writers to "edit" or delete their script.
 
