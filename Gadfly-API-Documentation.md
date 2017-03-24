@@ -19,7 +19,7 @@ Note: Special characters will need to be URL-encoded prior to being passed as an
 		 		picURL: string,
 		 		email: string,
 		 		party: string,
-		 		tag_id: integer
+		 		tag_names: [list of strings]
 		 	},
             ]
 
