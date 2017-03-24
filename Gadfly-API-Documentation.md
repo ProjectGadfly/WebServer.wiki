@@ -19,8 +19,7 @@ Note: Special characters will need to be URL-encoded prior to being passed as an
 		 		picURL: string,
 		 		email: string,
 		 		party: string,
-		 		fedOrState: bool (0 for federal, 1 for state)
-                                senOrRep: bool (0 for senator, 1 for representative)
+		 		tags: (tag_name, tag_name, ...)
 		 	},
             ]
 
