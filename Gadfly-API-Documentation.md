@@ -19,7 +19,7 @@ Note: Special characters will need to be URL-encoded prior to being passed as an
 		 		picURL: string,
 		 		email: string,
 		 		party: string,
-		 		tags: [list of strings]
+		 		tags: [list of tag_names(string)]
 		 	},
             ]
 
@@ -37,7 +37,7 @@ Description: Gets a specific call script given a script ID.
 	 ```{ 
             title: string,
 	        content: string
-                tags:[string list]
+                tags:[list of tag_names(string)]
 	    }
 
 ## GET /services/v1/id/?ticket={ticket}
@@ -61,7 +61,7 @@ When the script is created, it will have a script ID for our database. The QR co
 	 ``` {
 		 title: string,
 		 content: string,
-		 tags: [list of tag_ids],
+		 tags: [list of tag_ids(integer)],
                  expiration_date: string (MM/DD/YY, optional),
 		 email: string (optional)
 		 	}
@@ -92,7 +92,6 @@ Description: Deletes script given a ticket. The ticket is internally tied to the
 Description: Returns all tag names and tag id's for use in building UI elements
 
 Returns: list of tuples with each containing a tag_name and tag_id
-
 
 
 
