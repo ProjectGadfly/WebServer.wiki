@@ -9,4 +9,9 @@ set in two lines`
 in three
 lines```
 
-Wht else?
+  > quote in a block
+  > the easy way from email
+
+    What about code blocks
+    shown byconsistent
+    indenting?
