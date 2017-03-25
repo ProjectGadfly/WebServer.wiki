@@ -58,7 +58,7 @@ When the script is created, it will have a script ID for our database. The QR co
 
 **Parameters:**
  - script: Required
-	 ```{
+	 ``` {
 		 title: string,
 		 content: string,
 		 tags: [list of tag_ids],
