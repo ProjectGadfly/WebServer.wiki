@@ -78,7 +78,6 @@ Description: Deletes script given a ticket. The ticket is internally tied to the
 **Parameters:**
 - ticket: Required,
 	`ticket: string`
-[string list]
 **Returns:**
  - On success, returns a 200
  - On failure, returns a 400
