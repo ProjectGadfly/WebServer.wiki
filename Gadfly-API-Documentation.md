@@ -69,7 +69,7 @@ When the script is created, it will have a script ID for our database. The QR co
 **Returns:**
  - `{ ticket: string,
 
-      QRCode: byte sequence/string}`
+      id: int}`
 
 ## DELETE /services/v1/script/?ticket={ticket}
 
