@@ -1,6 +1,6 @@
 Gadfly API Documentation
 
-## GET /services/v1/representatives/?address={address}
+## GET /services/v1/representatives?address={address}
 
 Description: Gets information on senators and representatives given an address. There are many formats of addresses that a user can input. We won't bother with the complications of various inputted addresses. Thus, this API will give a best estimate with a given address. Future versions that are more inclusive to other governmental systems may have a tagging system rather than booleans for the representative's political role.
 
@@ -11,15 +11,21 @@ Note: Special characters will need to be URL-encoded prior to being passed as an
 	`address: string`
 
 **Returns:**
- - representatives 
+ - if google doesn't return anything, 
+         ```
+ - if address not in US, 
+         ```
+ - if address too broad, like "United States", 
+         ```
+ - if succeed, representatives 
 	 ```[
 		 	{
 		 		name: string,
-		 		phone: integer,
-		 		picURL: string,
-		 		email: string,
+		 		phone: integer,nullable
+		 		picURL: string,nullable
+		 		email: string,nullable
 		 		party: string,
-		 		tags: [list of tag_names(string)]
+		 		tags: [list of tag_ids(int)]
 		 	},
             ]
 
@@ -91,7 +97,6 @@ Description: Deletes script given a ticket. The ticket is internally tied to the
 Description: Returns all tag names and tag id's for use in building UI elements
 
 Returns: list of tuples with each containing a tag_name and tag_id
-
 
 
 
