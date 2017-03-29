@@ -18,7 +18,8 @@ Note: Special characters will need to be URL-encoded prior to being passed as an
  - if address too broad, like "United States", 
          `{'Error':'address too broad'}`
  - if succeed, returns a list of representatives 
-	 ```[
+	 ```
+             [
 		 	{
 		 		'name': string,
 		 		'phone': integer,nullable
@@ -60,11 +61,12 @@ Description: Gets a specific call script given a script ID.
  - if failed anyway,
          `{'script':null}`
  - if succeed,
-	 ```{ 
+	 ```
+           { 
                 'title': string,
 	        'content': string
                 'tags':[list of tag_ids(int)]
-	    }```
+	    }
 
 ## POST /services/v1/script
 
@@ -73,7 +75,8 @@ When the script is created, it will have a script ID for our database. The QR co
 
 **Parameters:**
  - script: Required,a JSON String
-	 ``` {
+	 ```
+            {
 	         'title': string,
 		 'content': string,
 		 'tags': [list of tag_ids(int)]
