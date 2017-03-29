@@ -12,11 +12,11 @@ Note: Special characters will need to be URL-encoded prior to being passed as an
 
 **Returns:**
  - if google doesn't return anything, 
-         ```{'Error':'invalid address'}
+         `{'Error':'invalid address'}`
  - if address not in US, 
-         ```{'Error':'address should be in US'}
+         `{'Error':'address should be in US'}`
  - if address too broad, like "United States", 
-         ```{'Error':'address too broad'}
+         `{'Error':'address too broad'}`
  - if succeed, returns a list of representatives 
 	 ```[
 		 	{
@@ -40,11 +40,11 @@ Description: Gets the ID of a call script given a ticket
 
 **Returns:**
  - if no corresponding ID exists,
-	 ```{'Error':'No such ticket'}
+	 `{'Error':'No such ticket'}`
  - if failed anyway,
-         ```{'id':null}
+         `{'id':null}`
  - if succeed,
-         ```{'id':int}
+         `{'id':int}`
 
 ## GET /services/v1/script?id={ID}
 
