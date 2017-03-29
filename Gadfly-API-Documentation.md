@@ -1,5 +1,7 @@
 Gadfly API Documentation
 
+For every API, it needs the correct key in its "APIKey" header.
+
 ## GET /services/v1/representatives?address={address}
 
 Description: Gets information on senators and representatives given an address. There are many formats of addresses that a user can input. We won't bother with the complications of various inputted addresses. Thus, this API will give a best estimate with a given address. Future versions that are more inclusive to other governmental systems may have a tagging system rather than booleans for the representative's political role.
@@ -97,6 +99,7 @@ Description: Deletes script given a ticket. The ticket is internally tied to the
 **Parameters:**
 - ticket: Required,
 	`ticket: string`
+
 **Returns:**
  - if failed,
      `{'Error':'Deletion Failed'}`
