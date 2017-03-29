@@ -64,7 +64,7 @@ Description: Gets a specific call script given a script ID.
 	 ```
            { 
                 'title': string,
-	        'content': string
+	        'content': string,
                 'tags':[list of tag_ids(int)]
 	    }
 
@@ -74,7 +74,8 @@ Description: Posts a new script given information inputted by a user. This proce
 When the script is created, it will have a script ID for our database. The QR code will be created by this script ID. A ticket, 32-character BASE64 string, will also be produced. This ticket will be in the unique URL to that script for the activist to access if they want to delete it in the future.
 
 **Parameters:**
- - script: Required,a JSON String
+ - script: Required, a JSON String
+
 	 ```
             {
 	         'title': string,
@@ -103,15 +104,13 @@ Description: Deletes script given a ticket. The ticket is internally tied to the
      `{'Result':'Deletion Succeeded'}`
 
 
-
-
-
 ## GET /services/v1/alltags
 
 Description: Returns all tag names and tag id's for use in building UI elements
 
 **Returns:**
  - if succeed, returns a dictionary (still a JSON string) where keys are tag_id and values are tag_name,
+    
      `{'1': 'federal', '2': 'state', '3': 'senator', '4': 'representative'}`
 
 
