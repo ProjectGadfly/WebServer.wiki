@@ -12,39 +12,23 @@ Note: Special characters will need to be URL-encoded prior to being passed as an
 
 **Returns:**
  - if google doesn't return anything, 
-         ```
+         ```{'Error':'invalid address'}
  - if address not in US, 
-         ```
+         ```{'Error':'address should be in US'}
  - if address too broad, like "United States", 
-         ```
- - if succeed, representatives 
+         ```{'Error':'address too broad'}
+ - if succeed, returns a list of representatives 
 	 ```[
 		 	{
-		 		name: string,
-		 		phone: integer,nullable
-		 		picURL: string,nullable
-		 		email: string,nullable
-		 		party: string,
-		 		tags: [list of tag_ids(int)]
+		 		'name': string,
+		 		'phone': integer,nullable
+		 		'picURL': string,nullable
+		 		'email': string,nullable
+		 		'party': string,
+		 		'tags': [list of tag_ids(int)]
 		 	},
             ]
 
-	
-## GET /services/v1/script/?id={ID}
-
-Description: Gets a specific call script given a script ID. 
-
-**Parameters:**
-- ID: Required,
-	`ID: integer` 
-
-**Returns:**
- - script
-	 ```{ 
-            title: string,
-	        content: string
-                tags:[list of tag_names(string)]
-	    }
 
 ## GET /services/v1/id/?ticket={ticket}
 
@@ -55,29 +39,54 @@ Description: Gets the ID of a call script given a ticket
 	`ticket: string`
 
 **Returns:**
- - ID, an integer
+ - if no corresponding ID exists,
+	 ```{'Error':'No such ticket'}
+ - if failed anyway,
+         ```{'id':null}
+ - if succeed,
+         ```{'id':int}
 
-## POST /services/v1/script/
+## GET /services/v1/script?id={ID}
+
+Description: Gets a specific call script given a script ID. 
+
+**Parameters:**
+- ID: Required,
+	`ID: integer` 
+
+**Returns:**
+ - if no corresponding ID exists,
+	 ```{'Error':'No such id'}
+ - if failed anyway,
+         ```{'script':null}
+ - if succeed,
+	 ```{ 
+                'title': string,
+	        'content': string
+                'tags':[list of tag_ids(int)]
+	    }
+
+## POST /services/v1/script
 
 Description: Posts a new script given information inputted by a user. This process will be done by activists through the website.
 When the script is created, it will have a script ID for our database. The QR code will be created by this script ID. A ticket, 32-character BASE64 string, will also be produced. This ticket will be in the unique URL to that script for the activist to access if they want to delete it in the future.
 
 **Parameters:**
- - script: Required
+ - script: Required,a JSON String
 	 ``` {
-		 title: string,
-		 content: string,
-		 tags: [list of tag_ids(string)],
-                 expiration_date: string (MM/DD/YY, optional),
-		 email: string (optional)
+	         'title': string,
+		 'content': string,
+		 'tags': [list of tag_ids(int)]
 		 	}
 
 **Returns:**
- - `{ ticket: string,
+ - if failed,
+  `{'Error':'Post failed'}`
+ - if succeed,
+     `{ 'ticket': string,
+      'id': int}`
 
-      id: int}`
-
-## DELETE /services/v1/script/?ticket={ticket}
+## DELETE /services/v1/script?ticket={ticket}
 
 Description: Deletes script given a ticket. The ticket is internally tied to the script ID. This will allow script-writers to "edit" or delete their script.
 
@@ -85,8 +94,10 @@ Description: Deletes script given a ticket. The ticket is internally tied to the
 - ticket: Required,
 	`ticket: string`
 **Returns:**
- - On success, returns a 200
- - On failure, returns a 400
+ - if failed,
+     `{'Error':'Deletion Failed'}`
+ - if succeed,
+     `{'Result':'Deletion Succeeded'}`
 
 
 
@@ -96,7 +107,9 @@ Description: Deletes script given a ticket. The ticket is internally tied to the
 
 Description: Returns all tag names and tag id's for use in building UI elements
 
-Returns: list of tuples with each containing a tag_name and tag_id
+**Returns:**
+ - if succeed, returns a dictionary (still a JSON string) where keys are tag_id and values are tag_name,
+     `{'1': 'federal', '2': 'state', '3': 'senator', '4': 'representative'}`
 
 
 
