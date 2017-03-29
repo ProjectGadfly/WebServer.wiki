@@ -89,7 +89,7 @@ When the script is created, it will have a script ID for our database. The QR co
  - if failed,
   `{'Error':'Post failed'}`
  - if succeed,
-     `{ 'ticket': string,
+     `{'ticket': string,
       'id': int}`
 
 ## DELETE /services/v1/script?ticket={ticket}
