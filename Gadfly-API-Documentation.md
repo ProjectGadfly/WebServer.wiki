@@ -30,7 +30,7 @@ Note: Special characters will need to be URL-encoded prior to being passed as an
             ]
 
 
-## GET /services/v1/id/?ticket={ticket}
+## GET /services/v1/id?ticket={ticket}
 
 Description: Gets the ID of a call script given a ticket
 
@@ -56,15 +56,15 @@ Description: Gets a specific call script given a script ID.
 
 **Returns:**
  - if no corresponding ID exists,
-	 ```{'Error':'No such id'}
+	 `{'Error':'No such id'}`
  - if failed anyway,
-         ```{'script':null}
+         `{'script':null}`
  - if succeed,
 	 ```{ 
                 'title': string,
 	        'content': string
                 'tags':[list of tag_ids(int)]
-	    }
+	    }```
 
 ## POST /services/v1/script
 
